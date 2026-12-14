@@ -79,7 +79,8 @@ all('.reels a, [data-reel]').forEach(a=>{
  const data=reelData[key]||{}
  const caption=(a.getAttribute('aria-label')||'Reels').replace(/ · Instagram$/,'')
  if(a.matches('.reels a')){
-  const title=a.textContent
+  const star=a.querySelector('.instagram-star')
+  const title=star ? a.textContent.replace(/\*$/,'').trimEnd() : a.textContent
   const label=document.createElement('span')
   label.textContent=title
   if(data.views_ru){
@@ -93,6 +94,7 @@ all('.reels a, [data-reel]').forEach(a=>{
   number.setAttribute('aria-hidden','true')
   play.setAttribute('aria-hidden','true')
   a.replaceChildren(number,play,label)
+  if(star)a.append(star)
   if(data.cover)a.prepend(reelCover(data.cover,'reel-art'))
  }
  a.addEventListener('click',e=>{
